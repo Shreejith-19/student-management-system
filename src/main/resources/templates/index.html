@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Management</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; margin:40px; background-color:#f5f5f5;">
+
+<h2 style="color:#333;">Student Registration</h2>
+
+<div style="background:white; padding:20px; width:350px; border-radius:6px; box-shadow:0 0 5px rgba(0,0,0,0.1);">
+
+<form th:action="@{/register}" th:object="${student}" method="post">
+
+    <label>Name</label><br>
+    <input type="text" th:field="*{name}" required
+           style="width:100%; padding:6px; margin-top:4px; margin-bottom:12px;">
+    
+    <label>Email</label><br>
+    <input type="email" th:field="*{email}" required
+           style="width:100%; padding:6px; margin-top:4px; margin-bottom:12px;">
+    
+    <label>Course</label><br>
+    <input type="text" th:field="*{course}" required
+           style="width:100%; padding:6px; margin-top:4px; margin-bottom:12px;">
+
+    <button type="submit"
+            style="padding:8px 16px; background-color:#007bff; color:white; border:none; border-radius:4px; cursor:pointer;">
+        Submit
+    </button>
+
+</form>
+
+</div>
+
+<h2 style="margin-top:40px; color:#333;">Student List</h2>
+
+<table style="border-collapse:collapse; width:60%; background:white; box-shadow:0 0 5px rgba(0,0,0,0.1);">
+
+<tr style="background:#007bff; color:white;">
+<th style="padding:10px;">ID</th>
+<th style="padding:10px;">Name</th>
+<th style="padding:10px;">Email</th>
+<th style="padding:10px;">Course</th>
+</tr>
+
+<tr th:each="s : ${students}" style="text-align:center;">
+<td style="padding:8px; border-bottom:1px solid #ddd;" th:text="${s.id}"></td>
+<td style="padding:8px; border-bottom:1px solid #ddd;" th:text="${s.name}"></td>
+<td style="padding:8px; border-bottom:1px solid #ddd;" th:text="${s.email}"></td>
+<td style="padding:8px; border-bottom:1px solid #ddd;" th:text="${s.course}"></td>
+</tr>
+
+</table>
+
+</body>
+</html>
